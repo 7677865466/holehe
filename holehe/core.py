@@ -21,6 +21,8 @@ from shutil import get_terminal_size
 
 from holehe.localuseragent import ua
 from holehe.instruments import TrioProgress
+from holehe.defense import RateLimitedException
+from holehe.proxy import ClientManager
 
 
 try:
@@ -42,6 +44,9 @@ RESULT_FIELDS = [
 
 __version__ = "1.61"
 
+# module name -> domain, used for error rows and --only/--exclude/--list-sites
+MODULE_DOMAINS = {'aboutme': 'about.me', 'adobe': 'adobe.com', 'amazon': 'amazon.com', 'anydo': 'any.do', 'archive': 'archive.org', 'armurerieauxerre': 'armurerie-auxerre.com', 'atlassian': 'atlassian.com', 'babeshows': 'babeshows.co.uk', 'badeggsonline': 'badeggsonline.com', 'biosmods': 'bios-mods.com', 'biotechnologyforums': 'biotechnologyforums.com', 'bitmoji': 'bitmoji.com', 'blablacar': 'blablacar.com', 'blackworldforum': 'blackworldforum.com', 'blip': 'blip.fm', 'blitzortung': 'forum.blitzortung.org', 'bluegrassrivals': 'bluegrassrivals.com', 'bodybuilding': 'bodybuilding.com', 'buymeacoffee': 'buymeacoffee.com', 'cambridgemt': 'discussion.cambridge-mt.com', 'caringbridge': 'caringbridge.org', 'chinaphonearena': 'chinaphonearena.com', 'clashfarmer': 'clashfarmer.com', 'codecademy': 'codecademy.com', 'codeigniter': 'forum.codeigniter.com', 'codepen': 'codepen.io', 'coroflot': 'coroflot.com', 'cpaelites': 'cpaelites.com', 'cpahero': 'cpahero.com', 'cracked_to': 'cracked.to', 'crevado': 'crevado.com', 'deliveroo': 'deliveroo.com', 'demonforums': 'demonforums.net', 'devrant': 'devrant.com', 'diigo': 'diigo.com', 'discord': 'discord.com', 'docker': 'docker.com', 'dominosfr': 'dominos.fr', 'ebay': 'ebay.com', 'ello': 'ello.co', 'envato': 'envato.com', 'eventbrite': 'eventbrite.com', 'evernote': 'evernote.com', 'fanpop': 'fanpop.com', 'firefox': 'firefox.com', 'flickr': 'flickr.com', 'fotka': 'fotka.com', 'freelancer': 'freelancer.com', 'freiberg': 'drachenhort.user.stunet.tu-freiberg.de', 'garmin': 'garmin.com', 'github': 'github.com', 'google': 'google.com', 'gravatar': 'gravatar.com', 'imgur': 'imgur.com', 'instagram': 'instagram.com', 'issuu': 'issuu.com', 'koditv': 'forum.kodi.tv', 'komoot': 'komoot.com', 'laposte': 'laposte.fr', 'lastfm': 'last.fm', 'lastpass': 'lastpass.com', 'mail_ru': 'mail.ru', 'mybb': 'community.mybb.com', 'myspace': 'myspace.com', 'nattyornot': 'nattyornotforum.nattyornot.com', 'naturabuy': 'naturabuy.fr', 'ndemiccreations': 'forum.ndemiccreations.com', 'nextpvr': 'forums.nextpvr.com', 'nike': 'nike.com', 'odnoklassniki': 'ok.ru', 'office365': 'office365.com', 'onlinesequencer': 'onlinesequencer.net', 'parler': 'parler.com', 'patreon': 'patreon.com', 'pinterest': 'pinterest.com', 'plurk': 'plurk.com', 'pornhub': 'pornhub.com', 'protonmail': 'protonmail.ch', 'quora': 'quora.com', 'rambler': 'rambler.ru', 'redtube': 'redtube.com', 'replit': 'replit.com', 'rocketreach': 'rocketreach.co', 'samsung': 'samsung.com', 'seoclerks': 'seoclerks.com', 'sevencups': '7cups.com', 'smule': 'smule.com', 'snapchat': 'snapchat.com', 'soundcloud': 'soundcloud.com', 'sporcle': 'sporcle.com', 'spotify': 'spotify.com', 'strava': 'strava.com', 'taringa': 'taringa.net', 'teamtreehouse': 'teamtreehouse.com', 'tellonym': 'tellonym.me', 'thecardboard': 'thecardboard.org', 'therianguide': 'forums.therian-guide.com', 'thevapingforum': 'thevapingforum.com', 'tumblr': 'tumblr.com', 'tunefind': 'tunefind.com', 'twitter': 'twitter.com', 'venmo': 'venmo.com', 'vivino': 'vivino.com', 'voxmedia': 'voxmedia.com', 'vrbo': 'vrbo.com', 'vsco': 'vsco.co', 'wattpad': 'wattpad.com', 'wordpress': 'wordpress.com', 'xing': 'xing.com', 'xnxx': 'xnxx.com', 'xvideos': 'xvideos.com', 'yahoo': 'yahoo.com', 'hubspot': 'hubspot.com', 'pipedrive': 'pipedrive.com', 'insightly': 'insightly.com', 'nutshell': 'nutshell.com', 'zoho': 'zoho.com', 'axonaut': 'axonaut.com', 'amocrm': 'amocrm.com', 'nimble': 'nimble.com', 'nocrm': 'nocrm.io', 'teamleader': 'teamleader.eu', 'odampublishing': 'forum.odampublishing.com', 'raidforums': 'raidforums.com', 'treasureclassifieds': 'forum.treasureclassifieds.com', 'belongesports': 'belongesports.gg', 'osu': 'osu.ppy.sh', 'wykop': 'wykop.pl', 'duolingo': 'duolingo.com', 'facebook': 'facebook.com', 'reddit': 'reddit.com', 'autodropship': 'autods.com', 'lemonde': 'lemonde.fr', 'miro': 'miro.com'}
+
 
 def import_submodules(package, recursive=True):
     """Get all the holehe submodules"""
@@ -56,20 +61,48 @@ def import_submodules(package, recursive=True):
     return results
 
 
-def get_functions(modules,args=None):
-    """Transform the modules objects to functions"""
-    websites = []
+def _split_names(items):
+    names = set()
+    for item in items or []:
+        names.update(x.strip().lower() for x in item.split(",") if x.strip())
+    return names
 
+
+def get_functions(modules, args=None):
+    """Transform the modules objects to functions, applying --only/--exclude/-NP."""
+    websites = []
+    only = _split_names(getattr(args, "only_modules", None)) or None
+    exclude = _split_names(getattr(args, "exclude_modules", None))
     for module in modules:
-        if len(module.split(".")) > 3 :
-            modu = modules[module]
+        if len(module.split(".")) > 3:
             site = module.split(".")[-1]
-            if args is not None and args.nopasswordrecovery==True:
-                if  "adobe" not in str(modu.__dict__[site]) and "mail_ru" not in str(modu.__dict__[site]) and "odnoklassniki" not in str(modu.__dict__[site]) and "samsung" not in str(modu.__dict__[site]):
-                    websites.append(modu.__dict__[site])
-            else:
-                websites.append(modu.__dict__[site])
+            func = modules[module].__dict__.get(site)
+            if not func:
+                continue
+            keys = {site.lower(), MODULE_DOMAINS.get(site, f"{site}.com").lower()}
+            if only is not None and not keys & only:
+                continue
+            if keys & exclude:
+                continue
+            if args is not None and getattr(args, "nopasswordrecovery", False) \
+                    and site in ("adobe", "mail_ru", "odnoklassniki", "samsung"):
+                continue
+            websites.append(func)
     return websites
+
+
+def list_available_sites(modules):
+    """Print all available modules and exit."""
+    rows = []
+    for path in sorted(modules):
+        parts = path.split(".")
+        if len(parts) > 3 and modules[path].__dict__.get(parts[-1]):
+            rows.append((parts[-1], MODULE_DOMAINS.get(parts[-1], f"{parts[-1]}.com"), parts[2]))
+    print(f"{'MODULE':<22} {'DOMAIN':<38} CATEGORY")
+    for name, domain, category in rows:
+        print(f"{name:<22} {domain:<38} {category}")
+    print(f"\n{len(rows)} modules")
+    sys.exit(0)
 
 def check_update():
     """Check and update holehe if not the last version"""
@@ -192,14 +225,28 @@ def export_csv(data, args, email):
 
 
 async def launch_module(module, email, client, out, limiter=None):
-    data={'aboutme': 'about.me', 'adobe': 'adobe.com', 'amazon': 'amazon.com', 'anydo': 'any.do', 'archive': 'archive.org', 'armurerieauxerre': 'armurerie-auxerre.com', 'atlassian': 'atlassian.com', 'babeshows': 'babeshows.co.uk', 'badeggsonline': 'badeggsonline.com', 'biosmods': 'bios-mods.com', 'biotechnologyforums': 'biotechnologyforums.com', 'bitmoji': 'bitmoji.com', 'blablacar': 'blablacar.com', 'blackworldforum': 'blackworldforum.com', 'blip': 'blip.fm', 'blitzortung': 'forum.blitzortung.org', 'bluegrassrivals': 'bluegrassrivals.com', 'bodybuilding': 'bodybuilding.com', 'buymeacoffee': 'buymeacoffee.com', 'cambridgemt': 'discussion.cambridge-mt.com', 'caringbridge': 'caringbridge.org', 'chinaphonearena': 'chinaphonearena.com', 'clashfarmer': 'clashfarmer.com', 'codecademy': 'codecademy.com', 'codeigniter': 'forum.codeigniter.com', 'codepen': 'codepen.io', 'coroflot': 'coroflot.com', 'cpaelites': 'cpaelites.com', 'cpahero': 'cpahero.com', 'cracked_to': 'cracked.to', 'crevado': 'crevado.com', 'deliveroo': 'deliveroo.com', 'demonforums': 'demonforums.net', 'devrant': 'devrant.com', 'diigo': 'diigo.com', 'discord': 'discord.com', 'docker': 'docker.com', 'dominosfr': 'dominos.fr', 'ebay': 'ebay.com', 'ello': 'ello.co', 'envato': 'envato.com', 'eventbrite': 'eventbrite.com', 'evernote': 'evernote.com', 'fanpop': 'fanpop.com', 'firefox': 'firefox.com', 'flickr': 'flickr.com', 'fotka': 'fotka.com', 'freelancer': 'freelancer.com', 'freiberg': 'drachenhort.user.stunet.tu-freiberg.de', 'garmin': 'garmin.com', 'github': 'github.com', 'google': 'google.com', 'gravatar': 'gravatar.com', 'imgur': 'imgur.com', 'instagram': 'instagram.com', 'issuu': 'issuu.com', 'koditv': 'forum.kodi.tv', 'komoot': 'komoot.com', 'laposte': 'laposte.fr', 'lastfm': 'last.fm', 'lastpass': 'lastpass.com', 'mail_ru': 'mail.ru', 'mybb': 'community.mybb.com', 'myspace': 'myspace.com', 'nattyornot': 'nattyornotforum.nattyornot.com', 'naturabuy': 'naturabuy.fr', 'ndemiccreations': 'forum.ndemiccreations.com', 'nextpvr': 'forums.nextpvr.com', 'nike': 'nike.com', 'odnoklassniki': 'ok.ru', 'office365': 'office365.com', 'onlinesequencer': 'onlinesequencer.net', 'parler': 'parler.com', 'patreon': 'patreon.com', 'pinterest': 'pinterest.com', 'plurk': 'plurk.com', 'pornhub': 'pornhub.com', 'protonmail': 'protonmail.ch', 'quora': 'quora.com', 'rambler': 'rambler.ru', 'redtube': 'redtube.com', 'replit': 'replit.com', 'rocketreach': 'rocketreach.co', 'samsung': 'samsung.com', 'seoclerks': 'seoclerks.com', 'sevencups': '7cups.com', 'smule': 'smule.com', 'snapchat': 'snapchat.com', 'soundcloud': 'soundcloud.com', 'sporcle': 'sporcle.com', 'spotify': 'spotify.com', 'strava': 'strava.com', 'taringa': 'taringa.net', 'teamtreehouse': 'teamtreehouse.com', 'tellonym': 'tellonym.me', 'thecardboard': 'thecardboard.org', 'therianguide': 'forums.therian-guide.com', 'thevapingforum': 'thevapingforum.com', 'tumblr': 'tumblr.com', 'tunefind': 'tunefind.com', 'twitter': 'twitter.com', 'venmo': 'venmo.com', 'vivino': 'vivino.com', 'voxmedia': 'voxmedia.com', 'vrbo': 'vrbo.com', 'vsco': 'vsco.co', 'wattpad': 'wattpad.com', 'wordpress': 'wordpress.com', 'xing': 'xing.com', 'xnxx': 'xnxx.com', 'xvideos': 'xvideos.com', 'yahoo': 'yahoo.com', 'hubspot': 'hubspot.com', 'pipedrive': 'pipedrive.com', 'insightly': 'insightly.com', 'nutshell': 'nutshell.com', 'zoho': 'zoho.com', 'axonaut': 'axonaut.com', 'amocrm': 'amocrm.com', 'nimble': 'nimble.com', 'nocrm': 'nocrm.io', 'teamleader': 'teamleader.eu', 'odampublishing': 'forum.odampublishing.com', 'raidforums': 'raidforums.com', 'treasureclassifieds': 'forum.treasureclassifieds.com', 'belongesports': 'belongesports.gg', 'osu': 'osu.ppy.sh', 'wykop': 'wykop.pl', 'duolingo': 'duolingo.com', 'facebook': 'facebook.com', 'reddit': 'reddit.com', 'autodropship': 'autods.com', 'lemonde': 'lemonde.fr', 'miro': 'miro.com'}
     async def _run():
+        # With --proxy/--proxy-file/--delay, client is a ClientManager that hands
+        # out a site-scoped client (proxy rotation, pacing, 429 backoff).
+        site_client = await client.create_client() if isinstance(client, ClientManager) else client
         try:
-            await module(email, client, out)
+            await module(email, site_client, out)
+        except RateLimitedException:
+            name = getattr(module, "__name__", str(module))
+            out[:] = [r for r in out if r.get("name") != name]
+            out.append({"name": name,
+                        "domain": MODULE_DOMAINS.get(name, f"{name}.com"),
+                        "method": "None",
+                        "frequent_rate_limit": True,
+                        "rateLimit": True,
+                        "exists": False,
+                        "emailrecovery": None,
+                        "phoneNumber": None,
+                        "others": None})
         except Exception:
             name = getattr(module, "__name__", str(module))
             out.append({"name": name,
-                        "domain": data.get(name, f"{name}.com"),
+                        "domain": MODULE_DOMAINS.get(name, f"{name}.com"),
                         "method": "None",
                         "frequent_rate_limit": False,
                         "rateLimit": False,
@@ -208,6 +255,9 @@ async def launch_module(module, email, client, out, limiter=None):
                         "emailrecovery": None,
                         "phoneNumber": None,
                         "others": None})
+        finally:
+            if site_client is not client:
+                await site_client.aclose()
     if limiter is None:
         await _run()
     else:
@@ -245,7 +295,7 @@ def modules_for_names(websites, names):
 async def maincore():
     parser= ArgumentParser(description=f"holehe v{__version__}")
     parser.add_argument("email",
-                    nargs='+', metavar='EMAIL',
+                    nargs='*', metavar='EMAIL',
                     help="Target Email")
     parser.add_argument("--only-used", default=False, required=False,action="store_true",dest="onlyused",
                     help="Displays only the sites used by the target email address.")
@@ -266,8 +316,27 @@ async def maincore():
     parser.add_argument("--retry-delay", type=float, default=3.0, required=False, dest="retrydelay",
                     help="Seconds to wait before each rate-limit retry (default 3)")
 
+    parser.add_argument("--only", nargs="+", default=None, dest="only_modules",
+                    help="Only check these modules/domains (space or comma separated)")
+    parser.add_argument("--exclude", nargs="+", default=None, dest="exclude_modules",
+                    help="Skip these modules/domains (space or comma separated)")
+    parser.add_argument("--list-sites", default=False, action="store_true", dest="list_sites",
+                    help="List available modules and exit")
+    parser.add_argument("--proxy", default=None, dest="proxy",
+                    help="Proxy URL (http://, socks5://); host:port means http")
+    parser.add_argument("--proxy-file", default=None, dest="proxy_file",
+                    help="File with one proxy per line; rotated on 429 / connection errors")
+    parser.add_argument("--delay", type=float, default=0.0, dest="delay",
+                    help="Max random pause (s) between requests, enables 429 backoff (default 0 = off)")
+
     check_update()
     args = parser.parse_args()
+    if args.list_sites:
+        list_available_sites(import_submodules("holehe.modules"))
+    if not args.email:
+        parser.error("the following arguments are required: EMAIL")
+    if args.proxy_file and not os.path.isfile(args.proxy_file):
+        exit(f"[-] Proxy file not found: {args.proxy_file}")
     credit()
     email=args.email[0]
 
@@ -277,6 +346,8 @@ async def maincore():
     # Import Modules
     modules = import_submodules("holehe.modules")
     websites = get_functions(modules,args)
+    if not websites:
+        exit("[-] No modules left after --only/--exclude")
     # Get timeout
     timeout=args.timeout
     # Start time
@@ -286,6 +357,10 @@ async def maincore():
     limits = httpx.Limits(max_connections=args.concurrency,
                           max_keepalive_connections=args.concurrency)
     client = httpx.AsyncClient(timeout=timeout, limits=limits, follow_redirects=True)
+    if args.proxy or args.proxy_file or args.delay > 0:
+        await client.aclose()
+        client = ClientManager(proxy=args.proxy, proxy_file=args.proxy_file, timeout=timeout,
+                               min_delay=args.delay / 3, max_delay=args.delay)
 
     out = await run_websites(websites, email, client, args.concurrency)
 
@@ -305,7 +380,8 @@ async def maincore():
         out = merge_results(out, refreshed)
 
     out = sorted(out, key=lambda i: i['name'])
-    await client.aclose()
+    if not isinstance(client, ClientManager):
+        await client.aclose()
     # Print the result
     print_result(out,args,email,start_time,websites)
     credit()

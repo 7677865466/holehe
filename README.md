@@ -36,7 +36,7 @@ pip3 install .
 *<font style="color: #f00;">Note docker-buildx required</font>*
 ```bash
 docker buildx build -t my-holehe-image .
-docker run my-holehe-image holehe test@gmail.com
+docker run my-holehe-image test@gmail.com
 ```
 You can then create an alias by adding the following to your .bashrc/.zshrc etc.
 ```ini
@@ -50,6 +50,18 @@ Holehe can be run from the CLI and rapidly embedded within existing python appli
 
 ```bash
 holehe test@gmail.com
+```
+
+Useful options:
+
+```bash
+holehe test@gmail.com --only-used -C          # only show hits, export CSV
+holehe --list-sites                            # list modules and domains
+holehe test@gmail.com --only github twitter.com
+holehe test@gmail.com --exclude pornhub,xvideos
+holehe test@gmail.com --concurrency 50 --retries 2
+holehe test@gmail.com --proxy socks5://127.0.0.1:9050
+holehe test@gmail.com --proxy-file proxies.txt --delay 1.5   # rotate on 429/blocks, pace requests
 ```
 ### 📈 Python Example
 
