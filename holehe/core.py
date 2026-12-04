@@ -32,6 +32,14 @@ except Exception:
 DEBUG        = False
 EMAIL_FORMAT = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
 
+# Every result row is written with the same columns, whether it comes from a
+# successful module or from the exception handler in launch_module().
+RESULT_FIELDS = [
+    "name", "domain", "method", "frequent_rate_limit",
+    "rateLimit", "exists", "emailrecovery", "phoneNumber",
+    "others", "error",
+]
+
 __version__ = "1.61"
 
 
@@ -162,24 +170,25 @@ def print_result(data,args,email,start_time,websites):
 
 
 def export_csv(data, args, email):
+    """Export result to csv"""
     if not args.csvoutput:
         return
+    if not data:
+        exit("No results to export")
 
-    fieldnames = sorted({k for row in data for k in row.keys()})
+    # Fixed column order; append any unexpected keys so nothing is dropped.
+    extra = sorted({k for row in data for k in row} - set(RESULT_FIELDS))
+    fieldnames = RESULT_FIELDS + extra
 
     ts = int(datetime.now().timestamp())
     filename = f"holehe_{ts}_{email}_results.csv"
 
     with open(filename, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=fieldnames,
-            extrasaction="ignore"
-        )
+        writer = csv.DictWriter(f, fieldnames=fieldnames, restval="", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(data)
 
-    print(f"[+] {len(data)} All results have been exported to  {filename}")
+    exit("All results have been exported to " + filename)
 
 
 async def launch_module(module, email, client, out, limiter=None):
@@ -188,8 +197,11 @@ async def launch_module(module, email, client, out, limiter=None):
         try:
             await module(email, client, out)
         except Exception:
-            name = str(module).split('<function ')[1].split(' ')[0]
-            out.append({"name": name, "domain": data.get(name, name),
+            name = getattr(module, "__name__", str(module))
+            out.append({"name": name,
+                        "domain": data.get(name, f"{name}.com"),
+                        "method": "None",
+                        "frequent_rate_limit": False,
                         "rateLimit": False,
                         "error": True,
                         "exists": False,
