@@ -37,7 +37,15 @@ async def fotka(email, client, out):
         return None
 
 
-    location = response.headers['location']
+    location = response.headers.get('location')
+    if location is None:
+        out.append({"name": name,"domain":domain,"method":method,"frequent_rate_limit":frequent_rate_limit,
+                    "rateLimit": True,
+                    "exists": False,
+                    "emailrecovery": None,
+                    "phoneNumber": None,
+                    "others": {"errorMessage": "login endpoint no longer redirects (site changed)"}})
+        return None
 
     if 'error=-2' in location:
         out.append({"name": name,"domain":domain,"method":method,"frequent_rate_limit":frequent_rate_limit, 
