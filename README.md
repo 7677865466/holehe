@@ -347,3 +347,4 @@ Built for educational purposes only.
 | yahoo               | yahoo.com                              | login             | ✔               |
 | youngcapital        | youngcapital.nl                        | register          | ✘               |
 | zoho                | zoho.com                               | login             | ✔               |
+| zoover              | zoover.nl                              | register          | ✘               |
