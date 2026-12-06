@@ -316,6 +316,7 @@ Built for educational purposes only.
 | toolnation          | toolnation.nl                          | other             | ✘               |
 | top1toys            | top1toys.nl                            | other             | ✘               |
 | toppy               | toppy.nl                               | other             | ✘               |
+| tribalwars          | tribalwars.nl                          | register          | ✘               |
 | tuinmaximaal        | tuinmaximaal.nl                        | other             | ✘               |
 | tumblr              | tumblr.com                             | register          | ✘               |
 | tunefind            | tunefind.com                           | register          | ✔               |
