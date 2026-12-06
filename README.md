@@ -59,10 +59,16 @@ holehe test@gmail.com --only-used -C          # only show hits, export CSV
 holehe --list-sites                            # list modules and domains
 holehe test@gmail.com --only github twitter.com
 holehe test@gmail.com --exclude pornhub,xvideos
+holehe test@gmail.com --include-inactive        # also run inactive modules (see below)
 holehe test@gmail.com --concurrency 50 --retries 2
 holehe test@gmail.com --proxy socks5://127.0.0.1:9050
 holehe test@gmail.com --proxy-file proxies.txt --delay 1.5   # rotate on 429/blocks, pace requests
 ```
+
+Inactive modules: the Dutch webshops (`shopping/magento_nl/*`, ekoplaza, vevor,
+vegaoo, deloox) work but have no public profile to follow up on, so they are
+skipped by default. `--include-inactive` runs them all; naming one in `--only`
+runs just that one. `--list-sites` marks them as inactive.
 ### 📈 Python Example
 
 ```python

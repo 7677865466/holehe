@@ -48,6 +48,17 @@ __version__ = "1.61"
 MODULE_DOMAINS = {'aboutme': 'about.me', 'adobe': 'adobe.com', 'amazon': 'amazon.com', 'anydo': 'any.do', 'archive': 'archive.org', 'armurerieauxerre': 'armurerie-auxerre.com', 'atlassian': 'atlassian.com', 'babeshows': 'babeshows.co.uk', 'badeggsonline': 'badeggsonline.com', 'biosmods': 'bios-mods.com', 'biotechnologyforums': 'biotechnologyforums.com', 'bitmoji': 'bitmoji.com', 'blablacar': 'blablacar.com', 'blackworldforum': 'blackworldforum.com', 'blip': 'blip.fm', 'blitzortung': 'forum.blitzortung.org', 'bluegrassrivals': 'bluegrassrivals.com', 'bodybuilding': 'bodybuilding.com', 'buymeacoffee': 'buymeacoffee.com', 'cambridgemt': 'discussion.cambridge-mt.com', 'caringbridge': 'caringbridge.org', 'chinaphonearena': 'chinaphonearena.com', 'clashfarmer': 'clashfarmer.com', 'codecademy': 'codecademy.com', 'codeigniter': 'forum.codeigniter.com', 'codepen': 'codepen.io', 'coroflot': 'coroflot.com', 'cpaelites': 'cpaelites.com', 'cpahero': 'cpahero.com', 'cracked_to': 'cracked.to', 'crevado': 'crevado.com', 'demonforums': 'demonforums.net', 'devrant': 'devrant.com', 'diigo': 'diigo.com', 'discord': 'discord.com', 'docker': 'docker.com', 'dominosfr': 'dominos.fr', 'ebay': 'ebay.com', 'ello': 'ello.co', 'envato': 'envato.com', 'eventbrite': 'eventbrite.com', 'fanpop': 'fanpop.com', 'firefox': 'firefox.com', 'flickr': 'flickr.com', 'fotka': 'fotka.com', 'freelancer': 'freelancer.com', 'freiberg': 'drachenhort.user.stunet.tu-freiberg.de', 'garmin': 'garmin.com', 'github': 'github.com', 'google': 'google.com', 'gravatar': 'gravatar.com', 'imgur': 'imgur.com', 'instagram': 'instagram.com', 'issuu': 'issuu.com', 'koditv': 'forum.kodi.tv', 'komoot': 'komoot.com', 'laposte': 'laposte.fr', 'lastfm': 'last.fm', 'lastpass': 'lastpass.com', 'mail_ru': 'mail.ru', 'mybb': 'community.mybb.com', 'myspace': 'myspace.com', 'nattyornot': 'nattyornotforum.nattyornot.com', 'naturabuy': 'naturabuy.fr', 'ndemiccreations': 'forum.ndemiccreations.com', 'nextpvr': 'forums.nextpvr.com', 'nike': 'nike.com', 'odnoklassniki': 'ok.ru', 'office365': 'office365.com', 'onlinesequencer': 'onlinesequencer.net', 'parler': 'parler.com', 'patreon': 'patreon.com', 'pinterest': 'pinterest.com', 'plurk': 'plurk.com', 'pornhub': 'pornhub.com', 'protonmail': 'protonmail.ch', 'quora': 'quora.com', 'rambler': 'rambler.ru', 'redtube': 'redtube.com', 'replit': 'replit.com', 'seoclerks': 'seoclerks.com', 'sevencups': '7cups.com', 'smule': 'smule.com', 'snapchat': 'snapchat.com', 'soundcloud': 'soundcloud.com', 'sporcle': 'sporcle.com', 'spotify': 'spotify.com', 'strava': 'strava.com', 'taringa': 'taringa.net', 'teamtreehouse': 'teamtreehouse.com', 'tellonym': 'tellonym.me', 'thecardboard': 'thecardboard.org', 'therianguide': 'forums.therian-guide.com', 'thevapingforum': 'thevapingforum.com', 'tumblr': 'tumblr.com', 'tunefind': 'tunefind.com', 'twitter': 'twitter.com', 'vivino': 'vivino.com', 'voxmedia': 'voxmedia.com', 'vrbo': 'vrbo.com', 'vsco': 'vsco.co', 'wattpad': 'wattpad.com', 'wordpress': 'wordpress.com', 'xnxx': 'xnxx.com', 'xvideos': 'xvideos.com', 'yahoo': 'yahoo.com', 'hubspot': 'hubspot.com', 'pipedrive': 'pipedrive.com', 'insightly': 'insightly.com', 'nutshell': 'nutshell.com', 'zoho': 'zoho.com', 'axonaut': 'axonaut.com', 'amocrm': 'amocrm.com', 'nimble': 'nimble.com', 'nocrm': 'nocrm.io', 'teamleader': 'teamleader.eu', 'odampublishing': 'forum.odampublishing.com', 'raidforums': 'raidforums.com', 'treasureclassifieds': 'forum.treasureclassifieds.com', 'belongesports': 'belongesports.gg', 'osu': 'osu.ppy.sh', 'wykop': 'wykop.pl', 'duolingo': 'duolingo.com', 'facebook': 'facebook.com', 'reddit': 'reddit.com', 'autodropship': 'autods.com', 'lemonde': 'lemonde.fr', 'miro': 'miro.com', 'kamer': 'kamer.nl', 'huizenvinder': 'huizenvinder.nl', 'serieusflirten': 'serieusflirten.nl', 'cu2': 'cu2.nl', 'gameliner': 'gameliner.nl', 'shop_12gobiking': '12gobiking.nl', 'babylux': 'babylux.nl', 'baktotaal': 'baktotaal.nl', 'besled': 'besled.nl', 'boumanonline': 'boumanonline.nl', 'chromeburner': 'chromeburner.nl', 'colaris': 'colaris.nl', 'designstoel4u': 'designstoel4u.nl', 'dieetwebshop': 'dieetwebshop.nl', 'disposablediscounter': 'disposablediscounter.nl', 'fundesign': 'fundesign.nl', 'gigameubel': 'gigameubel.nl', 'gloeilampgoedkoop': 'gloeilampgoedkoop.nl', 'gyzs': 'gyzs.nl', 'haarpro': 'haarpro.nl', 'haarshop': 'haarshop.nl', 'haibu': 'haibu.nl', 'henkterhorst': 'henkterhorst.nl', 'hulpmiddelwereld': 'hulpmiddelwereld.nl', 'hygienepapier': 'hygienepapier.nl', 'intratuin': 'intratuin.nl', 'jachensen': 'jachensen.nl', 'kitxpert': 'kitxpert.nl', 'koffiehenk': 'koffiehenk.nl', 'koffievoordeel': 'koffievoordeel.nl', 'kunststofbouwmateriaal': 'kunststofbouwmateriaal.nl', 'lampenlicht': 'lampenlicht.nl', 'lutz': 'lutz.nl', 'mamaloes': 'mamaloes.nl', 'mistermadame': 'mistermadame.nl', 'nagelinkoop': 'nagelinkoop.nl', 'oliehandel': 'oliehandel.nl', 'openhaardhout_gigant': 'openhaardhout-gigant.nl', 'orientalwebshop': 'orientalwebshop.nl', 'parfumerie': 'parfumerie.nl', 'partydeco': 'partydeco.nl', 'petiteamelie': 'petiteamelie.nl', 'pharmamarket': 'pharmamarket.nl', 'prenatal': 'prenatal.nl', 'raintechshop': 'raintechshop.nl', 'remarkt': 'remarkt.nl', 'skiwebshop': 'skiwebshop.nl', 'snarenshop': 'snarenshop.nl', 'tekno': 'tekno.nl', 'terstal': 'terstal.nl', 'textielstad': 'textielstad.nl', 'toolnation': 'toolnation.nl', 'top1toys': 'top1toys.nl', 'toppy': 'toppy.nl', 'tuinmaximaal': 'tuinmaximaal.nl', 'verfwinkel': 'verfwinkel.nl', 'vivara': 'vivara.nl', 'vogelbeschermingshop': 'vogelbeschermingshop.nl', 'voorkappers': 'voorkappers.nl', 'voormijndier': 'voormijndier.nl', 'weddingdeco': 'weddingdeco.nl', 'wijnbeurs': 'wijnbeurs.nl', 'wijnvoordeel': 'wijnvoordeel.nl', 'workmanstore': 'workmanstore.nl', 'xenos': 'xenos.nl', 'annadiva': 'annadiva.nl', 'begra': 'begra.nl', 'bestrating': 'bestrating.nl', 'btndehaas': 'btndehaas.nl', 'butchery': 'butchery.nl', 'coen_plus': 'coen-plus.nl', 'defeestspecialist': 'defeestspecialist.nl', 'dirckiii': 'dirckiii.nl', 'fysiosupplies': 'fysiosupplies.nl', 'glasdiscount': 'glasdiscount.nl', 'hobo': 'hobo.nl', 'houtenbouwmaterialen': 'houtenbouwmaterialen.nl', 'keessmit': 'keessmit.nl', 'petsplace': 'petsplace.nl', 'portofoonweb': 'portofoonweb.nl', 'sleiderink': 'sleiderink.nl', 'smartphonehoesjes': 'smartphonehoesjes.nl', 'telstarsurf': 'telstarsurf.nl', 'varuvo': 'varuvo.nl', 'weidswonenenslapen': 'weidswonenenslapen.nl', 'youngcapital': 'youngcapital.nl', 'ekoplaza': 'ekoplaza.nl', 'vevor': 'vevor.nl', 'vegaoo': 'vegaoo.nl', 'deloox': 'deloox.nl', 'flingder': 'flingder.nl', 'tribalwars': 'tribalwars.nl', 'zoover': 'zoover.nl'}
 
 
+# Inactive modules are skipped unless named in --only or --include-inactive is
+# given: webshops that work but have no public profile to follow up on.
+INACTIVE_PACKAGES = ("holehe.modules.shopping.magento_nl.",)
+INACTIVE_MODULES = frozenset({"ekoplaza", "vevor", "vegaoo", "deloox"})
+
+
+def is_inactive(module_path):
+    site = module_path.split(".")[-1]
+    return site in INACTIVE_MODULES or module_path.startswith(INACTIVE_PACKAGES)
+
+
 def import_submodules(package, recursive=True):
     """Get all the holehe submodules"""
     if isinstance(package, str):
@@ -73,6 +84,7 @@ def get_functions(modules, args=None):
     websites = []
     only = _split_names(getattr(args, "only_modules", None)) or None
     exclude = _split_names(getattr(args, "exclude_modules", None))
+    include_inactive = getattr(args, "include_inactive", False)
     for module in modules:
         if len(module.split(".")) > 3:
             site = module.split(".")[-1]
@@ -83,6 +95,9 @@ def get_functions(modules, args=None):
             if only is not None and not keys & only:
                 continue
             if keys & exclude:
+                continue
+            # explicitly naming an inactive module in --only runs it
+            if is_inactive(module) and not include_inactive and not (only and keys & only):
                 continue
             if args is not None and getattr(args, "nopasswordrecovery", False) \
                     and site in ("adobe", "mail_ru", "odnoklassniki"):
@@ -97,11 +112,14 @@ def list_available_sites(modules):
     for path in sorted(modules):
         parts = path.split(".")
         if len(parts) > 3 and modules[path].__dict__.get(parts[-1]):
-            rows.append((parts[-1], MODULE_DOMAINS.get(parts[-1], f"{parts[-1]}.com"), parts[2]))
-    print(f"{'MODULE':<22} {'DOMAIN':<38} CATEGORY")
-    for name, domain, category in rows:
-        print(f"{name:<22} {domain:<38} {category}")
-    print(f"\n{len(rows)} modules")
+            rows.append((parts[-1], MODULE_DOMAINS.get(parts[-1], f"{parts[-1]}.com"), parts[2],
+                         "inactive" if is_inactive(path) else ""))
+    print(f"{'MODULE':<22} {'DOMAIN':<38} {'CATEGORY':<14} STATUS")
+    for name, domain, category, status in rows:
+        print(f"{name:<22} {domain:<38} {category:<14} {status}")
+    inactive = sum(1 for r in rows if r[3])
+    print(f"\n{len(rows)} modules ({len(rows) - inactive} active, {inactive} inactive: "
+          "run with --include-inactive or name them in --only)")
     sys.exit(0)
 
 def check_update():
@@ -320,6 +338,8 @@ async def maincore():
                     help="Only check these modules/domains (space or comma separated)")
     parser.add_argument("--exclude", nargs="+", default=None, dest="exclude_modules",
                     help="Skip these modules/domains (space or comma separated)")
+    parser.add_argument("--include-inactive", default=False, action="store_true", dest="include_inactive",
+                    help="Also run inactive modules (webshops without public profiles)")
     parser.add_argument("--list-sites", default=False, action="store_true", dest="list_sites",
                     help="List available modules and exit")
     parser.add_argument("--proxy", default=None, dest="proxy",
